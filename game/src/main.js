@@ -37,11 +37,20 @@ function markDifferenceFound(id){
     state.unlocked=Math.max(state.unlocked,Math.min(7,state.index+1));playCue('clear')
   }
 }
+function touchesChangedArtwork(x,y){
+  const [original,copy]=state.pictures.map(picture=>picture.getContext('2d').getImageData(Math.floor(2*x)-8,Math.floor(2*y)-8,16,16).data)
+  let changed=0
+  for(let pos=0;pos<original.length;pos+=4){
+    const contrast=Math.abs(original[pos]-copy[pos])+Math.abs(original[pos+1]-copy[pos+1])+Math.abs(original[pos+2]-copy[pos+2])
+    if(contrast>60&&++changed>=5)return true
+  }
+  return false
+}
 function markAtPointer(){
   const {x,y}=state.pointer
   const distances=state.plate.differences.map(point=>Math.hypot(x-point.x,y-point.y))
   const nearest=distances.indexOf(Math.min(...distances))
-  const id=distances[nearest]<=state.plate.differences[nearest].radius+10?nearest:-1
+  const id=distances[nearest]<=state.plate.differences[nearest].radius+10||touchesChangedArtwork(x,y)?nearest:-1
   if(id>=0)return markDifferenceFound(id)
   state.mistakes++;state.combo=0;state.miss={...state.pointer,start:state.time};playCue('miss');drainLanternOil(5)
 }

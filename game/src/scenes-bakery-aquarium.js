@@ -10,7 +10,8 @@ function drawBakeryStreet(ctx,variant){
     if(x===97)poly(variant?red:cream,[76,40,111,40,102,90,116,124,75,124,88,93]);else if(variant)rect(465,93,30,34,teal,2,ink)
   }
   oval(292,88,51,51,wood,ink,4);oval(292,88,43,43,cream,gold,4);for(let step=0;step<12;step++)oval(292+35*Math.cos(step*.524),88+35*Math.sin(step*.524),2,2,wood);line(ink,4,278,76,292,88,variant?314:302,variant?91:64)
-  sign(238,177,292,variant?'BUN & TEA':'BUN + TEA',26);rect(0,256,600,195,teal,0,ink);rect(47,272,370,133,'#532a3c',5,ink,4);rect(441,270,117,182,wood,4,ink);rect(452,284,95,113,'#385066',4,gold);sign(499,315,83,'OPEN');oval(variant?497:482,350,7,7,gold,ink)
+  sign(238,177,292,'',26);text('BUN',177,177,26);text(variant?'&':'+',234,177,26);text('TEA',292,177,26)
+  rect(0,256,600,195,teal,0,ink);rect(47,272,370,133,'#532a3c',5,ink,4);rect(441,270,117,182,wood,4,ink);rect(452,284,95,113,'#385066',4,gold);sign(499,315,83,'OPEN');oval(variant?497:482,350,7,7,gold,ink)
   for(let x=-20;x<620;x+=35){const color=x%70===-20||x%70===50?red:cream;poly(color,[x+10,204,x+45,204,x+35,246,x,246],wood);oval(x+17,246,17,17,color,wood);if(variant&&x===365)star(385,241,11,wood)}
   for(let x=70;x<240;x+=30){oval(x,344,16,57,'#dc822d',ink,2,.26);for(let y=307;y<380;y+=15)if(!variant||x!==130||y!==337)line(cream,5,x-6+(344-y)*.25,y,x+7+(344-y)*.25,y+5)}
   for(let y=307;y<400;y+=33)for(let x=265;x<413;x+=55){oval(x,y,28,19,gradient(y-18,y+17,cream,'#d36421'),wood);if(!variant||x!==320||y!==373)for(let pos=-1;pos<=1;pos++)oval(x+pos*8,y-4,2,4,wood)}
