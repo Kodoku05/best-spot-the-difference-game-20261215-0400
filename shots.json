@@ -1,0 +1,6 @@
+[
+  {"file":"1-cover.jpg","query":"?shot=cover"},
+  {"file":"2-market.jpg","query":"?shot=market"},
+  {"file":"3-observatory.jpg","query":"?shot=observatory"},
+  {"file":"4-clear.jpg","query":"?shot=clear"}
+]
